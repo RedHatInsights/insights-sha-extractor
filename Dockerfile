@@ -22,8 +22,8 @@ RUN microdnf install --nodocs -y python3.14 python3.14-pip python3.14-devel unzi
     rm -f requirements.txt && \
     microdnf remove -y git-core && \
     microdnf clean all && \
-    rpm -e --nodeps sqlite-libs krb5-libs libxml2 readline pam openssh openssh-clients && \
     pip uninstall -y poetry poetry-plugin-export virtualenv && \
+    rpm -e --nodeps python3.14-pip python3.14-pip-wheel sqlite-libs krb5-libs libxml2 readline pam openssh openssh-clients && \
     chmod -R g=u $HOME $VENV /etc/passwd && \
     chgrp -R 0 $HOME $VENV
 
